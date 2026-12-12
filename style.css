@@ -1,0 +1,128 @@
+:root {
+  --bg: #1e1b18;
+  --potato-light: #d9a05b;
+  --potato-dark: #9c662b;
+  --spot: #7a4b1a;
+  --eye-bg: #fff8eb;
+  --eye-active: #ff6b35;
+  --text: #f5efe6;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.stage {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  padding: 1.5rem;
+}
+
+header h1 {
+  font-size: 2.25rem;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.4rem;
+}
+
+header p {
+  opacity: 0.8;
+  font-size: 0.95rem;
+}
+
+/* Organic CSS Potato Shape */
+.potato {
+  position: relative;
+  width: min(360px, 88vw);
+  height: 240px;
+  background: radial-gradient(circle at 30% 30%, var(--potato-light), var(--potato-dark));
+  border-radius: 58% 42% 48% 52% / 62% 54% 46% 38%;
+  box-shadow:
+    inset -14px -16px 28px rgba(0, 0, 0, 0.35),
+    0 20px 40px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 2rem;
+  transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.potato.squish {
+  transform: scale(1.04, 0.94);
+}
+
+/* Decorative Potato Blemishes */
+.spot {
+  position: absolute;
+  background: var(--spot);
+  border-radius: 50%;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.spot-1 { width: 18px; height: 12px; top: 22px; left: 65px; }
+.spot-2 { width: 24px; height: 14px; bottom: 26px; right: 75px; }
+.spot-3 { width: 12px; height: 10px; top: 55px; right: 42px; }
+
+/* Playable Potato Eyes */
+.eye {
+  position: relative;
+  z-index: 2;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 3px solid var(--spot);
+  background: var(--eye-bg);
+  color: #2b1d0e;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--spot);
+  transition: transform 0.08s ease, background-color 0.1s ease, box-shadow 0.08s ease;
+}
+
+.eye:hover {
+  background: #ffe8c2;
+}
+
+.eye.active,
+.eye:active {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 var(--spot);
+  background: var(--eye-active);
+  color: #fff;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 0.65rem 1.2rem;
+  border-radius: 999px;
+}
+
+select {
+  background: #2e2924;
+  color: var(--text);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
