@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Musical Potato</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="stage">
+    <header>
+      <h1>Musical Potato</h1>
+      <p>Click the eyes or press keys <strong>1–7</strong> to play.</p>
+    </header>
+
+    <div class="potato" id="potato">
+      <div class="spot spot-1"></div>
+      <div class="spot spot-2"></div>
+      <div class="spot spot-3"></div>
+
+      <button class="eye" data-note="261.63" data-key="1">C4</button>
+      <button class="eye" data-note="293.66" data-key="2">D4</button>
+      <button class="eye" data-note="329.63" data-key="3">E4</button>
+      <button class="eye" data-note="349.23" data-key="4">F4</button>
+      <button class="eye" data-note="392.00" data-key="5">G4</button>
+      <button class="eye" data-note="440.00" data-key="6">A4</button>
+      <button class="eye" data-note="493.88" data-key="7">B4</button>
+    </div>
+
+    <div class="controls">
+      <label for="wave">Waveform:</label>
+      <select id="wave">
+        <option value="sine">Baked (Sine)</option>
+        <option value="triangle" selected>Mashed (Triangle)</option>
+        <option value="square">Fried (Square)</option>
+        <option value="sawtooth">Hashbrown (Sawtooth)</option>
+      </select>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
